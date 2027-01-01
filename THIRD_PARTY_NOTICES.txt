@@ -1,17 +1,18 @@
-Orbit 1.1.0 • Licenses and source code
+CobView (formerly Orbit) • Licenses and source code
 
-Orbit uses Open CASCADE Technology 7.6.1 via occt-import-js 0.0.23 for
+CobView uses Open CASCADE Technology 7.6.1 via occt-import-js 0.0.23 for
 STEP and IGES. The importer is distributed as separate, unmodified JS
 and WebAssembly modules under LGPL 2.1. OCCT includes its own exception.
-The original source archives are available alongside the release:
-https://github.com/cobanov/orbit/releases/tag/v1.1.0
+The original source archives are available with Orbit 1.1.0 at
+https://github.com/cobanov/cobview/releases/tag/v1.1.0
 
-Orbit source and build instructions: https://github.com/cobanov/orbit/tree/v1.1.0
+Orbit 1.1.0 source and build instructions
+https://github.com/cobanov/cobview/tree/v1.1.0
 occt-import-js: https://github.com/kovacsv/occt-import-js/tree/c2148e54b456b571238d35cac037d304053d64b2
 OCCT: https://github.com/Open-Cascade-SAS/OCCT/tree/d2abb6d844231cb8f29be6894440874a4700e4a5
 
 To rebuild the reader, extract OCCT under the importer's occt/ directory,
-then follow its CMake and Emscripten instructions. In the Orbit source
+then follow its CMake and Emscripten instructions. In the CobView source
 tree, install desktop dependencies with npm ci. Replace the JS and WASM
 files in desktop/node_modules/occt-import-js/dist before building.
 The distribution includes both the credit and the license for each of

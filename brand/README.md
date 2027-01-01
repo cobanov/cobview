@@ -1,26 +1,34 @@
-# Orbit · Hub
+# CobView · Cutaway
 
-The hexagonal collar frames a recessed face. The silhouette is shared by the viewer, the spindle of the turbine demo and the app icon.
+CobView opens the right edge of Orbit’s original hexagon to form a C around a floating plane.
+The plane follows the same 30° angle as the lifted page in CobRead. A small hexagon dots the i in CobView.
 
-## Use
+## Choosing a file
 
-Use the horizontal signature on navigation bars and the stacked signature in a square layout. Files ending in `-dark` go on dark surfaces. Use `-light` on white and `-mono` for one ink. The lettering is outlined. Keep the inner cutout transparent.
+| Use | On a dark surface | On a light surface | One ink | Minimum width |
+| --- | --- | --- | --- | --- |
+| Navigation and headings | [Horizontal](horizontal-dark.svg) | [Horizontal](horizontal-light.svg) | [Black](horizontal-mono.svg) | 144 px |
+| Square layouts | [Stacked](stacked-dark.svg) | [Stacked](stacked-light.svg) | [Black](stacked-mono.svg) | 104 px |
+| Symbol alone | [Lime](symbol.svg) | [Graphite](symbol-reversed.svg) | | 33 px |
 
-Leave at least a quarter of the symbol width clear on each side. Minimum size is 16 px for the standalone symbol and 88 px across for the horizontal signature. Keep the angles and spacing intact. Do not add effects, rotate the mark or place text inside it.
+For 16–32 px, use the compact symbol from the Cob Apps Cutaway kit. It has wider openings for small screens.
+The [app icon](icon.svg) includes a square graphite background. Let the platform apply its own corner mask.
+
+Leave half the height of the capital C clear around the complete logo. For a standalone symbol, leave a quarter of its width on every side.
+Keep the opening and the gaps around the plane transparent. The wordmark uses outlined paths and needs no installed font.
 
 ## Color and type
 
 | Role | Value |
 | --- | --- |
 | Graphite canvas | `#0E1012` |
+| Lime symbol and accent on graphite | `#C0F769` |
+| Wordmark on graphite | `#FFFFFF` |
 | Raised surface | `#191D20` |
 | Primary text | `#F2F4F4` |
 | Secondary text | `#A4ACB3` |
-| Signal on dark | `#C0F769` |
 | Active text on white | `#406605` |
 
-Set headings in Space Grotesk Semibold and body text in Space Grotesk Regular. Use IBM Plex Mono Regular for model filenames, build numbers and measurements. Both typefaces use the SIL Open Font License. The native UI uses platform fonts.
+Use graphite artwork on white. The website uses Space Grotesk Semibold for headings, Space Grotesk Regular for body text and IBM Plex Mono for filenames, build numbers and measurements. Both typefaces use the SIL Open Font License. Native controls use platform fonts.
 
-## Application
-
-Use the signal color for a primary action, selected surfaces and the symbol. On the web, lead with a model that can be rotated and inspected. Keep model colors faithful to the file. Place dimensions and statistics outside its silhouette.
+Keep model colors faithful to the file. Place dimensions and statistics outside the model’s silhouette.

@@ -1,12 +1,14 @@
-# orbit
+# CobView
 
-Orbit is a local 3D viewer for the web, Android, iPhone, iPad, Mac and Windows.
-Starting with 1.1.0, Orbit is free for noncommercial use. Its source is available under
-[PolyForm Noncommercial 1.0.0](LICENSE). The previous MIT releases retain their terms.
+CobView, formerly Orbit, is a local 3D model viewer for the web, Android, iPhone, iPad, Mac and Windows.
+Versions 1.1.0 and later are free for noncommercial use under
+[PolyForm Noncommercial 1.0.0](LICENSE). Earlier MIT releases retain their terms.
 
-![Orbit turbine in the interactive viewer](www/img/og.png)
+[Open the web viewer](https://cobview.cobanov.dev/app/) · [App Store](https://apps.apple.com/app/id6842773471) · [Android APK](https://github.com/cobanov/cobview/releases/latest/download/cobview-android.apk) · [Windows x64 EXE](https://github.com/cobanov/cobview/releases/latest/download/cobview-windows-setup.exe) · [Windows x64 MSI](https://github.com/cobanov/cobview/releases/latest/download/cobview-windows.msi) · [Release notes](https://github.com/cobanov/cobview/releases/latest)
 
-Drop a file, a model folder or a ZIP on [the homepage](https://orbit.cobanov.dev/) to open it in the browser.
+![Turbine in the CobView interactive viewer](www/img/og.png)
+
+Drop a file, a model folder or a ZIP on [the homepage](https://cobview.cobanov.dev/) to open it in the browser.
 Use Material, Clay and Wireframe to inspect a mesh. The camera menu offers six fixed views.
 The installed apps include offline samples. The [development gallery](desktop/public/samples.json)
 adds Satellite with two animation clips, Pulse with two mapped PNGs in a ZIP, Gearset with five 3MF parts,
@@ -16,7 +18,7 @@ With the desktop and showcase dependencies installed, run `node showcase/gallery
 root to open each local file in Chrome and check its geometry, animations and textures. Add `--generate`
 to regenerate the six new models and their previews from [procedural geometry](showcase/models.mjs).
 
-## File support in 1.1.5
+## File support in 1.1.6
 
 | File | Preview |
 | --- | --- |
@@ -31,24 +33,25 @@ to regenerate the six new models and their previews from [procedural geometry](s
 
 Use a ZIP for duplicate texture names in separate folders. The native Apple picker accepts a model plus its files.
 On Apple devices, simple assets use SceneKit. Draco models and the extended formats use the bundled offline web renderer.
-Orbit uses English on every platform, regardless of the device language.
+CobView uses English on every platform, regardless of the device language.
 Models, including their references, are read locally.
-
-Website: [orbit.cobanov.dev](https://orbit.cobanov.dev) · Try it in the browser: [orbit.cobanov.dev/app](https://orbit.cobanov.dev/app/)
-· [App Store](https://apps.apple.com/app/id6842773471) · Android and Windows: [latest release](https://github.com/cobanov/orbit/releases/latest)
 
 ## What's here
 
 | Folder | What |
 | --- | --- |
-| `App/`, `Sources/`, `Tests/` | The iPhone, iPad and Mac app: SwiftUI, SceneKit and [GLTFKit2](https://github.com/warrenm/GLTFKit2). Project file from `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). iOS 26+. |
-| `desktop/` | The Windows app and the web version: [three.js](https://threejs.org) in a [Tauri](https://tauri.app) window. |
+| `App/`, `Sources/`, `Tests/` | The iPhone, iPad and Mac app uses SwiftUI, SceneKit and [GLTFKit2](https://github.com/warrenm/GLTFKit2). Project file from `project.yml` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). iOS 26+. |
+| `desktop/` | The Windows app and the web version share a [three.js](https://threejs.org) viewer. Windows runs it in a [Tauri](https://tauri.app) window. |
 | `android/` | Android 10+ app using the bundled WebGL 2 viewer and Android document picker. |
 | `showcase/` | Interactive turbine preview with Three.js and MIT-licensed Stageshow components. |
 | `www/` | The website, a Cloudflare Worker serving static files. |
-| `tools/` | App Store scripts: listing, screenshots, TestFlight uploads. |
+| `tools/` | Scripts for App Store listings, screenshots and TestFlight uploads. |
 
 ## Build
+
+The display name changed from Orbit to CobView in 1.1.6. The Apple, Android and Windows builds
+keep `dev.cobanov.orbit` so existing installations can update in place. The Xcode project remains
+`Orbit.xcodeproj`.
 
 Use Node.js 22.12+ and npm. The XcodeGen step builds the embedded viewer. Run it again after editing the web code.
 
@@ -87,7 +90,12 @@ mkdir -p www/app && cp -R desktop/dist/. www/app/
 python3 -m http.server 5199 --directory www
 ```
 
-Cloudflare resolves the extensionless support and privacy links in production. Run `node showcase/check.mjs` to check the demo against the local server. See the [Orbit identity guide](brand/README.md) for logo assets, colors and type.
+Cloudflare resolves the extensionless support and privacy links in production. Run `node showcase/check.mjs` to check the demo against the local server. See the [CobView identity guide](brand/README.md) for logo assets, colors and type.
+
+Run `node showcase/social.mjs` to rebuild the link preview. Deploy the site and viewer with `zsh www/deploy.sh`.
+The old domain uses a separate Worker in `tools/legacy-site`. It redirects links to CobView and serves the
+current viewer at [the old viewer address](https://orbit.cobanov.dev/app/) for access to that origin’s local browser library.
+Deploy it with `(cd tools/legacy-site && wrangler deploy)` once the new site is live.
 
 ## License
 

@@ -1,4 +1,4 @@
-// Original, procedural Orbit demonstrator. Run from repository root after installing desktop and showcase.
+// Original, procedural CobView demonstrator. Run from repository root after installing desktop and showcase.
 import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { chromium } from 'playwright-core'
@@ -76,7 +76,7 @@ async function rotor() {
   g.fillStyle='#9ea4ad';g.fillRect(0,0,c.width,c.height)
   for(let k=0;k<4;k++){
     const x=k*1024
-    g.fillStyle='#161820';g.font='bold 66px Arial';g.fillText('ORBIT',x+32,106)
+    g.fillStyle='#161820';g.font='bold 66px Arial';g.fillText('COBVIEW',x+32,106,210)
     g.font='47px monospace';g.fillText('T–01',x+273,104)
     for(let i=0;i<21;i++)g.fillRect(x+463+i*20,61,i%4?6:11,i%4?37:56)
     g.fillRect(x+942,62,33,33)

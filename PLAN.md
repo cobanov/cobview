@@ -1,20 +1,22 @@
-# orbit — plan
+# CobView — ilk ürün planı
 
-App Store'daki ücretsiz GLB görüntüleyicilerin hepsi eski ve özensiz. orbit bir dosyayı açar, modeli güzel gösterir,
+Orbit, 1.1.6 sürümünde CobView adını aldı. Mevcut kurulumların güncellenebilmesi için uygulama kimliği `dev.cobanov.orbit` olarak kaldı. Aşağıdaki notlar ilk sürümün tasarım kararlarını ve eski mağaza adını koruyor. Güncel özellikler ve indirme bağlantıları [README](README.md) dosyasında, yeni logo ve renkler [Cutaway kılavuzunda](brand/README.md).
+
+App Store'daki ücretsiz GLB görüntüleyicilerin hepsi eski ve özensiz. CobView bir dosyayı açar, modeli güzel gösterir,
 riglenmişse animasyonlarını oynatır. Başka bir şey yapmaz. Sadelik bucketmark ve checkmark'taki gibi ürünün kendisi.
 
 ## Kararlar
 
 - **Platform:** iPhone ve iPad, iOS 26+. SwiftUI kabuk, SceneKit görüntü, glTF yükleme GLTFKit2 (MIT).
   RealityKit'in yerleşik glTF desteği yok; GLTFKit2'nin SceneKit köprüsü iskelet, morph ve animasyonda en olgun yol.
-- **Ad:** orbit (`dev.cobanov.orbit`). Mağaza adı "orbit: GLB & glTF Viewer".
+- **İlk adı** Orbit (`dev.cobanov.orbit`). İlk mağaza adı önerisi "orbit: GLB & glTF Viewer" idi.
 - **Ücretsiz, hesapsız, reklamsız, izlemesiz.** Dosya cihazdan çıkmaz.
 - **Görünüm:** ailenin dili: gruplu gri sayfa, büyük kalın başlık, inset kartlar, tek vurgu rengi (Orbit Orange
   `#C2410C`, beyazda 5.2:1). Açık tema varsayılan, koyu tema Ayarlar'da. Görüntüleyicide yüzen kontroller Liquid Glass.
 
-## v1 (şimdi)
+## v1 için ilk kapsam
 
-1. **Aç:** Dosyalar'dan seçici; Mail, AirDrop, Telegram ve her paylaşım sayfasından "orbit ile aç". `.glb` ve
+1. **Aç:** Dosyalar'dan seçici; Mail, AirDrop, Telegram ve her paylaşım sayfasından "CobView ile aç". `.glb` ve
    gömülü kaynaklı `.gltf`.
 2. **Ana ekran:** "Open Model" düğmesi, son açılanlar (küçük resim, ad, boyut, tarih; kaydırıp sil), bir örnek model
    (Fox, animasyonlu). Açılan dosya uygulamanın kendi kütüphanesine kopyalanır, tekrar açınca hazır.
@@ -28,7 +30,7 @@ riglenmişse animasyonlarını oynatır. Başka bir şey yapmaz. Sadelik bucketm
    klipler ve süreleri, iskelet ve kemik sayısı, kullanılan uzantılar.
 7. **Ayarlar:** Dark Theme, son açılanları temizle, lisanslar.
 
-## v1.1 (sonra)
+## v1.1 için planlananlar
 
 - [x] Draco sıkıştırmalı GLB ve glTF dosyaları, bağımsız DRC ağları ve nokta bulutları (1.1.5).
 - AR: modeli odaya koy (ARKit + aynı sahne).

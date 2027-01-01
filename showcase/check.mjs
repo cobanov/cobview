@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
-const base = process.env.ORBIT_URL || 'http://127.0.0.1:5199'
+const override = process.env.COBVIEW_URL || process.env.ORBIT_URL
+const base = override || 'http://127.0.0.1:5199'
 const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'})
 const errors = []
 try {
@@ -136,7 +137,7 @@ try {
   await app.locator('.samples .card').nth(7).waitFor()
   assert.equal(await app.locator('.samples .card').count(),8)
   for(const name of ['privacy','support','license']){
-    await app.goto(base+'/'+name+(process.env.ORBIT_URL?'':'.html'))
+    await app.goto(base+'/'+name+(override?'':'.html'))
     assert(await app.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
   // Exercise the home page handoff with and without browser storage.

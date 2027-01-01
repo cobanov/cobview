@@ -5,7 +5,7 @@ import {Play,Pause,RotateCcw,Box,Rotate3d,ArrowUpRight} from 'lucide-react'
 import {Stage} from '../kit/stage'
 import type {Act} from '../kit/act'
 import {buildScene} from './scene'
-import './orbit.css'
+import './cobview.css'
 
 const rest={spinning:false,mode:'Material'}
 type Shot=typeof rest
@@ -66,7 +66,7 @@ function Demo(){
     <Stage width={700} height={590} fill compact={{width:358,height:358,below:520}} theme="dark"
       initial={rest} poster={rest} script={!manual&&ready?tour:undefined} play="once"
       cursor={!manual&&ready?{at:{wide:{x:288,y:515},compact:{x:161,y:279}},idle:650}:undefined}
-      accent="#c1f85d" fidelity="realistic" className="orbit-demo">
+      accent="#c1f85d" fidelity="realistic" className="cobview-demo">
       {s=><Model shot={manual?undefined:s} ready={()=>setReady(true)}/>}
     </Stage>
   </div>

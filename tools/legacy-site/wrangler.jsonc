@@ -1,0 +1,7 @@
+{
+  "name": "orbit-www",
+  "compatibility_date": "2026-12-01",
+  "main": "index.js",
+  "services": [{ "binding": "COBVIEW", "service": "cobview-www" }],
+  "routes": [{ "pattern": "orbit.cobanov.dev", "custom_domain": true }]
+}

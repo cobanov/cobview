@@ -29,7 +29,7 @@ async function open(files:Selection){
   // For files over the Recent limit or without disk storage, open the same
   // viewer in memory. The files never become part of a request or URL.
   const frame = Object.assign(document.createElement('iframe'), {
-    id:'local-viewer', title:'Orbit', src:'/app/', orbitSelection:files
+    id:'local-viewer', title:'CobView', src:'/app/', orbitSelection:files
   })
   history.pushState({viewer:true},'', '/app/')
   document.body.append(frame)

@@ -1,4 +1,4 @@
-// Verify bundled models directly with Orbit's renderer. Pass --generate to recreate the six new files and thumbnails.
+// Verify bundled models directly with CobView's renderer. Pass --generate to recreate the six new files and thumbnails.
 // Run from the repository root with desktop and showcase dependencies installed.
 import {chromium} from 'playwright-core'
 import {readFile,writeFile} from 'node:fs/promises'
@@ -12,14 +12,14 @@ try {
   page.on('pageerror',e=>console.error(e))
   await page.route('**/*',async route=>{
     const {pathname:path,hostname}=new URL(route.request().url())
-    if(hostname!=='orbit.test') return route.abort()
+    if(hostname!=='cobview.test') return route.abort()
     if(path==='/') return route.fulfill({contentType:'text/html',body:`
       <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/","fflate":"/fflate/esm/browser.js"}}</script>
       <div style="width:640px;height:480px"><canvas style="width:100%;height:100%"></canvas></div>`})
     const src=path==='/models.mjs'?'showcase':path.startsWith('/src/')?'desktop':/^\/(three|fflate)\//.test(path)?'desktop/node_modules':'desktop/public'
     return route.fulfill({path:src+path,contentType:path.endsWith('js')?'text/javascript':'application/octet-stream'})
   })
-  await page.goto('https://orbit.test/')
+  await page.goto('https://cobview.test/')
   await page.evaluate(async()=>{
     const {Viewer}=await import('/src/viewer.js')
     window.viewer=new Viewer(document.querySelector('canvas'))
