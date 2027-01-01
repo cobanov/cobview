@@ -1,0 +1,58 @@
+name: Windows upgrade from Orbit
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Windows workflow run ID for the CobView installer pair
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  upgrade:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [nsis, msi]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cobview-windows
+          run-id: ${{ inputs.build }}
+          github-token: ${{ github.token }}
+          path: installers
+      - name: Install Orbit 1.1.5, upgrade and verify the installed product
+        shell: pwsh
+        run: |
+          $msi = '${{ matrix.format }}' -eq 'msi'
+          $prior = if ($msi) { 'orbit-windows.msi' } else { 'orbit-windows-setup.exe' }
+          $hash = if ($msi) {
+            '80532db14fe25808124b6ebe4c3cfbccf1aa3db4054977505d4816349efedfff'
+          } else {
+            '7e9ddea7a76397bc6796842f54c6d75a9e9d16fb6d284a45d0a74c518f235c54'
+          }
+          Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v1.1.5/$prior" -OutFile $prior
+          if ((Get-FileHash $prior).Hash -ne $hash) { throw 'Orbit file checksum mismatch' }
+          $new = Get-ChildItem 'installers/${{ matrix.format }}/*' -File
+          if ($new.Count -ne 1) { throw 'Expected a single installer' }
+          function Install-Viewer($file, $expected) {
+            if ($msi) {
+              $installer = Start-Process msiexec.exe -ArgumentList "/i `"$file`" /qn /norestart" -PassThru -Wait
+            } else {
+              $installer = Start-Process $file -ArgumentList '/S' -PassThru -Wait
+            }
+            if ($installer.ExitCode -ne 0) { throw "Installer exited with $($installer.ExitCode)" }
+            $products = foreach ($hive in @('HKCU:', 'HKLM:')) {
+              Get-ItemProperty "$hive\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" |
+                Where-Object { $_.DisplayName -in 'Orbit','CobView' }
+            }
+            $products | Select-Object DisplayName, DisplayVersion, Publisher
+            if ($products.Count -ne 1 -or $products.DisplayName -ne $expected) {
+              throw "Expected exactly one installed product named $expected"
+            }
+          }
+          Install-Viewer (Resolve-Path $prior).Path 'Orbit'
+          Install-Viewer $new.FullName 'CobView'
