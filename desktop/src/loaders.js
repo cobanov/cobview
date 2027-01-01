@@ -125,7 +125,7 @@ async function loadGLTF(main, buffer, files, renderer, onProgress) {
 
 /**
  * STL, the 3D-printing format: a bare list of triangles, binary or text, with no materials, units or "up". By
- * convention it is in millimeters with Z up; orbit turns it into meters with Y up, like glTF, so the dimensions read
+ * convention it is in millimeters with Z up; CobView turns it into meters with Y up, like glTF, so the dimensions read
  * right and the model stands on the floor. Flat-shaded grey clay, both sides drawn.
  */
 function loadSTL(main, buffer) {

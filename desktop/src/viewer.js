@@ -25,8 +25,8 @@ const ANGLES = {
 };
 
 /**
- * The 3D view: one model in orbit's studio, framed so all of it sits in the free part of the window, with its
- * animations driven by orbit's own clock (play, pause, scrub, speed, loop, several clips in turn).
+ * The 3D view: one model in CobView’s studio, framed so all of it sits in the free part of the window, with its
+ * animations driven by CobView’s own clock (play, pause, scrub, speed, loop, several clips in turn).
  */
 export class Viewer extends EventTarget {
   constructor(canvas) {

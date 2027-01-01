@@ -96,7 +96,7 @@ app.innerHTML = `
     <div class="wrap">
       <header>
         <img src="mark.svg" alt="" />
-        <h1>Orbit</h1>
+        <h1>CobView</h1>
         <button class="round" data-act="settings" title="Settings (${mod},)" aria-label="Settings">${icon("gear")}</button>
       </header>
       <button class="open" data-act="pick">
@@ -132,7 +132,7 @@ app.innerHTML = `
     <div class="animbar glass hidden"></div>
     <aside inert class="sheet glass" aria-label="Info"></aside>
   </div>
-  <div class="drop-veil"><div>Drop to open in orbit</div></div>
+  <div class="drop-veil"><div>Drop to open in CobView</div></div>
   <input type="file" class="hidden" multiple accept="${ACCEPT}" />
 `;
 const home = $(".home"), viewerEl = $(".viewer"), canvas = $("canvas", viewerEl), status = $(".status"), sheet = $(".sheet");
@@ -223,7 +223,7 @@ async function show(files, info) {
   viewerEl.classList.remove("hidden");
   title.textContent = info.name;
   $(".document small").textContent = "";
-  document.title = `${info.name} – Orbit`;
+  document.title = `${info.name} – CobView`;
   group.classList.add("hidden");
   animbar.classList.add("hidden");
   closeInfo();
@@ -275,7 +275,7 @@ function goHome() {
   viewer?.clear();
   viewerEl.classList.add("hidden");
   home.classList.remove("hidden");
-  document.title = "Orbit";
+  document.title = "CobView";
   current = null;
   renderHome();
 }
@@ -528,7 +528,7 @@ function speedMenu(anchor) {
 async function snapshot() {
   if (!viewer?.model) return;
   const blob = await viewer.snapshot(backdrop());
-  await saveImage(blob, `${current?.name || "orbit"}.png`);
+  await saveImage(blob, `${current?.name || "CobView"}.png`);
 }
 
 // MARK: Info and Settings
@@ -577,7 +577,7 @@ function closeInfo() {
 
 function openSettings() {
   if ($(".scrim")) return;
-  const version = "1.1.5";
+  const version = "1.1.6";
   const scrim = h(`
     <div class="scrim">
       <div class="dialog" role="dialog" aria-label="Settings">
@@ -602,7 +602,7 @@ function openSettings() {
             <button data-act="license">License and credits</button>
             <button data-act="support">Support</button>
           </div></div>
-          <p class="note">Orbit ${version}. No account, ads or tracking. Models stay on this device.
+          <p class="note">CobView ${version}. No account, ads or tracking. Models stay on this device.
           Free for noncommercial use. PolyForm Noncommercial 1.0.0 · Open CASCADE (LGPL 2.1).</p>
         </div>
       </div>
@@ -617,9 +617,9 @@ function openSettings() {
     }
     const act = e.target.closest("[data-act]")?.dataset.act;
     if (act === "done") close();
-    if (act === "license") openLink("https://orbit.cobanov.dev/license");
-    if (act === "privacy") openLink("https://orbit.cobanov.dev/privacy");
-    if (act === "support") openLink("https://orbit.cobanov.dev/support");
+    if (act === "license") openLink("https://cobview.cobanov.dev/license");
+    if (act === "privacy") openLink("https://cobview.cobanov.dev/privacy");
+    if (act === "support") openLink("https://cobview.cobanov.dev/support");
     if (act === "clear" && confirm("Remove every model from Recent? The original files aren't touched.")) {
       await library.clear();
       renderHome();

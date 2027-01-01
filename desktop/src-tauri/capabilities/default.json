@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "What orbit's window may do: show itself, follow the theme, save a snapshot where the user picks, open orbit's web pages.",
+  "description": "What CobView’s window may do: show itself, follow the theme, save a snapshot where the user picks, open CobView’s web pages.",
   "windows": ["main"],
   "permissions": [
     "core:default",

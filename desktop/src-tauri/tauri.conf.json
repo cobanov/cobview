@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "orbit",
-  "version": "1.1.5",
+  "productName": "CobView",
+  "version": "1.1.6",
   "identifier": "dev.cobanov.orbit",
   "build": {
     "frontendDist": "../dist",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "orbit",
+        "title": "CobView",
         "width": 1200,
         "height": 780,
         "minWidth": 640,
@@ -37,11 +37,11 @@
       "app"
     ],
     "publisher": "Mert Cobanov",
-    "copyright": "\u00a9 2026 Mert Cobanov",
+    "copyright": "\u00a9 2026–2027 Mert Cobanov",
     "category": "GraphicsAndDesign",
     "shortDescription": "A simple 3D model viewer",
     "longDescription": "View local 3D models, animations, scans and CAD files. Free for noncommercial use.",
-    "homepage": "https://orbit.cobanov.dev",
+    "homepage": "https://cobview.cobanov.dev",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -104,7 +104,11 @@
       }
     ],
     "windows": {
+      "wix": {
+        "upgradeCode": "40785967-71d1-5750-8fe8-3517f7290d5c"
+      },
       "nsis": {
+        "installerHooks": "upgrade-orbit.nsh",
         "installMode": "currentUser",
         "displayLanguageSelector": false
       }

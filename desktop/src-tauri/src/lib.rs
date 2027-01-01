@@ -1,5 +1,5 @@
-//! orbit for Windows: a window around the web viewer, plus what a browser can't do. It hands over the files
-//! Explorer opens with orbit (on launch, and later ones land in the running window), and reads them and the
+//! CobView for Windows: a window around the web viewer, plus what a browser can't do. It hands over the files
+//! Explorer opens with CobView (on launch, and later ones land in the running window), and reads them and the
 //! files a .gltf points to beside them.
 
 use std::collections::HashSet;
@@ -11,7 +11,7 @@ use tauri::{Emitter, Manager, State};
 const READABLE: &[&str] = &["glb", "gltf", "obj", "stl", "usdz", "3mf", "ply", "drc", "fbx", "step", "stp", "iges", "igs", "zip", "mtl", "bmp", "bin", "png", "jpg", "jpeg", "webp", "ktx2"];
 const MODELS: &[&str] = &["glb", "gltf", "obj", "stl", "usdz", "3mf", "ply", "drc", "fbx", "step", "stp", "iges", "igs", "zip"];
 
-/// Folders of files the user opened with orbit. Only files in these folders can be read.
+/// Folders of files the user opened with CobView. Only files in these folders can be read.
 #[derive(Default)]
 struct Opened(Mutex<HashSet<PathBuf>>);
 
@@ -54,11 +54,11 @@ fn launch_paths(opened: State<Opened>) -> Vec<String> {
 fn read_file(path: String, opened: State<Opened>) -> Result<tauri::ipc::Response, String> {
     let path = PathBuf::from(path).canonicalize().map_err(|e| e.to_string())?;
     if !READABLE.contains(&extension(&path).as_str()) {
-        return Err("orbit reads only 3D model files and their textures.".into());
+        return Err("CobView reads only 3D model files and their textures.".into());
     }
     let allowed = opened.0.lock().unwrap().iter().any(|dir| path.starts_with(dir));
     if !allowed {
-        return Err("orbit can only read files beside the model you opened.".into());
+        return Err("CobView can only read files beside the model you opened.".into());
     }
     std::fs::read(&path).map(tauri::ipc::Response::new).map_err(|e| e.to_string())
 }
@@ -88,7 +88,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![launch_paths, read_file])
         .build(tauri::generate_context!())
-        .expect("error while building orbit")
+        .expect("error while building CobView")
         .run(|_app, _event| {
             // macOS hands files over as events rather than arguments (only used when trying it out on a Mac).
             #[cfg(target_os = "macos")]

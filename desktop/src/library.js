@@ -1,7 +1,7 @@
-// Every model opened in orbit is kept here (IndexedDB), so it opens again in a click even after the original moves.
+// Every model opened in CobView is kept here (IndexedDB), so it opens again in a click even after the original moves.
 // An entry holds all the files it was opened with: a .gltf with its .bin and images opens again whole.
 
-const DB = "orbit";
+const DB = "orbit"; // Retain existing local libraries on upgrades.
 const STORE = "models";
 const KEEP = 40;
 export const MAX_BYTES = 400 * 1024 * 1024;

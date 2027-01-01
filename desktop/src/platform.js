@@ -7,7 +7,7 @@ export const isMac = /Mac/.test(navigator.platform);
 const dirOf = (path) => path.replace(/[\\/][^\\/]*$/, "");
 const join = (dir, rel) => `${dir}${dir.includes("\\") ? "\\" : "/"}${rel.replace(/\//g, dir.includes("\\") ? "\\" : "/")}`;
 
-/** Reads a file Explorer handed to orbit, with the .bin and images a .gltf points to beside it. */
+/** Reads a file Explorer handed to CobView, with the .bin and images a .gltf points to beside it. */
 async function readOpened(path) {
   const { invoke } = await import("@tauri-apps/api/core");
   const read = async (p) => new Uint8Array(await invoke("read_file", { path: p }));
@@ -50,7 +50,7 @@ async function readOpened(path) {
 }
 
 /**
- * Calls `open(files)` for the file orbit was started with (a double-click in Explorer) and for every file opened
+ * Calls `open(files)` for the file CobView was started with (a double-click in Explorer) and for every file opened
  * while it runs (a second double-click lands in this window, not a new one).
  */
 export async function listenForOpenedFiles(open) {
