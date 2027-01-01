@@ -46,7 +46,9 @@ jobs:
             }
             if ($installer.ExitCode -ne 0) { throw "Installer exited with $($installer.ExitCode)" }
             $products = foreach ($hive in @('HKCU:', 'HKLM:')) {
-              Get-ItemProperty "$hive\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" |
+              $root = "$hive\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+              if (-not (Test-Path $root)) { continue }
+              Get-ItemProperty "$root\*" |
                 Where-Object { $_.DisplayName -in 'Orbit','CobView' }
             }
             $products | Select-Object DisplayName, DisplayVersion, Publisher
