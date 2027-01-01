@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["pyjwt", "cryptography", "pillow"]
 # ///
-"""orbit's App Store setup and page, written to App Store Connect with the API key (no web forms).
+"""CobView's App Store setup and page, written to App Store Connect with the API key (no web forms).
 
   uv run tools/store.py setup          # bundle ID and the iOS and Mac Catalyst App Store profiles (installed locally)
   uv run tools/store.py listing        # texts, category, age rating, price, territories, review notes
@@ -12,7 +12,7 @@ Add --mac to any of the last four for the Mac version (Mac Catalyst, same record
 mac-*.png screenshots (tools/mac-shots.sh) and build. The name, subtitle, category and age rating are shared.
 
 The app record itself is created once by hand in App Store Connect: the API can't create apps. App Privacy is a web
-form too; the answer is "Data Not Collected". Idempotent: run it again after changing the text below. Set the Orbit review contact in App Store Connect before updating review notes."""
+form too; the answer is "Data Not Collected". Idempotent: run it again after changing the text below. Set the CobView review contact in App Store Connect before updating review notes."""
 
 import argparse
 import base64
@@ -44,14 +44,14 @@ if MAC:
     sys.argv.remove("--mac")
 PLATFORM = "MAC_OS" if MAC else "IOS"
 KEYCHAIN = Path("~/Library/Keychains/cobanov-signing.keychain-db").expanduser()
-VERSION = "1.1.5"
-SITE = "https://orbit.cobanov.dev"
+VERSION = "1.1.6"
+SITE = "https://cobview.cobanov.dev"
 
 TEXT = {
     "en-US": {
-        "name": "orbit: 3D Model Viewer",
-        "whatsNew": "Open Draco-compressed GLB and glTF models, plus standalone .drc meshes and colored point clouds. All decoding happens locally, even offline.",
-        "subtitle": "Meshes, scans and animations",
+        "name": "CobView: 3D Model Viewer",
+        "whatsNew": "Orbit is now CobView. Look for the new icon on your device. Your recent models and settings stay in place. Find help and the web viewer at cobview.cobanov.dev.",
+        "subtitle": "Open GLB, STL, OBJ & USDZ",
         "keywords": "obj,mtl,stl,glb,gltf,zip,ply,fbx,usdz,3mf,step,iges,wireframe,cad,draco,drc,point cloud,print",
         "promo": "Open a model, inspect its textures and scrub through its animations. Try all eight sample models offline.",
         "description": f"""Open a 3D file from Files, Mail or AirDrop. Select the model and its textures together, or open a ZIP to keep the folders intact.
@@ -60,9 +60,9 @@ Drag to orbit and pinch to zoom. Switch between Material, Clay and Wireframe to 
 
 Explore eight included models. Unfold the solar panels on Satellite, inspect the printed faceplate on Pulse, or look at Caldera as a cloud of colored points.
 
-Orbit opens Draco-compressed GLB and glTF models, including textures and animations. Open a standalone DRC file to inspect a mesh or a point cloud.
+CobView opens Draco-compressed GLB and glTF models, including textures and animations. Open a standalone DRC file to inspect a mesh or a point cloud.
 
-Orbit previews GLB, glTF, OBJ with MTL, STL, USDZ, 3MF, PLY, compatible FBX, STEP and IGES files. CAD surfaces are converted to triangles for viewing. On compatible iPhones and iPads, open a USDZ directly to see it in your surroundings.
+CobView previews GLB, glTF, OBJ with MTL, STL, USDZ, 3MF, PLY, compatible FBX, STEP and IGES files. CAD surfaces are converted to triangles for viewing. On compatible iPhones and iPads, open a USDZ directly to see it in your surroundings.
 
 Models open locally. Use Settings to clear your recent files. No account, ads or in-app purchases.
 
@@ -76,12 +76,12 @@ MAC_TEXT = {locale: t | {"description": t["description"]
     .replace("pinch to zoom", "scroll to zoom")
     .replace(" On compatible iPhones and iPads, open a USDZ directly to see it in your surroundings.", "")}
     for locale, t in TEXT.items()}
-COMMON_REVIEW = """Orbit is an offline 3D file viewer. No account, special hardware, subscription or purchase is needed. All eight original samples are included in the app.
+COMMON_REVIEW = """CobView (previously Orbit) is an offline 3D file viewer. No account, special hardware, subscription or purchase is needed. All eight original samples are included in the app.
 
 1. Under Sample models, open Satellite. Use the clip menu to select Deploy or Track, then pause and scrub. Open Turbine and switch to Clay or Wireframe. Info shows geometry details.
 2. Open Pulse to try a ZIP containing OBJ, MTL and two PNG textures. Gearset shows a multi-part 3MF, Caldera a colored PLY point cloud, Helix an STL and Lumen a USDZ.
 3. Open Model accepts local files. For assets with dependencies, select the files together or open a ZIP. STEP and IGES are triangulated locally. The extended readers use bundled WebKit content. No model is sent to a server.
-4. Settings includes theme, Clear Recents, developer links, privacy and license details. Use Snapshot in the viewer to share an image. This build adds offline support for Draco-compressed GLB and glTF files and standalone .drc meshes and point clouds."""
+4. Settings includes theme, Clear Recents, developer links, privacy and license details. Use Snapshot in the viewer to share an image. Version 1.1.6 updates the name, icon and website. The bundle identifier and local storage are unchanged."""
 REVIEW_NOTES = COMMON_REVIEW + """
 5. Rotate an iPad to see the gallery rearrange. On a compatible physical device, open Lumen and choose View in AR. Quick Look uses the camera for this optional feature. Tap Done above the preview to return to Lumen. You can open AR again without reopening the model."""
 MAC_REVIEW_NOTES = COMMON_REVIEW + """
@@ -141,7 +141,7 @@ def setup():
     bundle = next((b for b in bundles if b["attributes"]["identifier"] == BUNDLE), None)
     if not bundle:
         bundle = api("POST", "/v1/bundleIds", {"data": {"type": "bundleIds", "attributes": {
-            "identifier": BUNDLE, "name": "orbit", "platform": "IOS", "seedId": TEAM}}})["data"]
+            "identifier": BUNDLE, "name": "CobView", "platform": "IOS", "seedId": TEAM}}})["data"]
         print(f"bundle ID {BUNDLE}: registered ({bundle['id']})")
     else:
         print(f"bundle ID {BUNDLE}: already registered ({bundle['id']})")
@@ -250,7 +250,7 @@ def review(version_id):
     detail = (mine or {}).get("data")
     fields = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
     if not detail or not all(detail["attributes"].get(k) for k in fields):
-        sys.exit("Set the Orbit review contact in App Store Connect first.")
+        sys.exit("Set the CobView review contact in App Store Connect first.")
     patch("appStoreReviewDetails", detail["id"],
           {"demoAccountRequired": False, "notes": MAC_REVIEW_NOTES if MAC else REVIEW_NOTES})
     print("review notes updated")
@@ -383,7 +383,7 @@ def submit(app, version_id):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(description="Manage Orbit in App Store Connect")
+    parser = argparse.ArgumentParser(description="Manage CobView in App Store Connect")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("setup", "listing", "build", "submit"):
         commands.add_parser(name)

@@ -63,7 +63,7 @@ private struct USDPreview: UIViewControllerRepresentable {
 struct ExtendedViewer: UIViewRepresentable {
     let source: ModelSource
     @Environment(\.dismiss) private var dismiss
-    // A model opened on launch can create the web view before the window adopts Orbit's theme.
+    // A model opened on launch can create the web view before the window adopts CobView's theme.
     @AppStorage("darkTheme") private var darkTheme = true
 
     func makeCoordinator() -> LocalFiles { LocalFiles(source: source, dismiss: dismiss) }

@@ -17,10 +17,11 @@ settings:
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
     SWIFT_APPROACHABLE_CONCURRENCY: YES
     ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-    MARKETING_VERSION: "1.1.5"
-    CURRENT_PROJECT_VERSION: "18"
+    MARKETING_VERSION: "1.1.6"
+    CURRENT_PROJECT_VERSION: "19"
 targets:
   Orbit:
+    productName: CobView
     type: application
     platform: iOS
     sources:
@@ -36,8 +37,8 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: orbit
-        CFBundleName: orbit
+        CFBundleDisplayName: CobView
+        CFBundleName: CobView
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -47,7 +48,7 @@ targets:
         LSSupportsOpeningDocumentsInPlace: true
         # Snapshot's share sheet offers Save Image, which adds to Photos and needs this text (without it iOS ends the app).
         NSCameraUsageDescription: View a model in your surroundings with augmented reality.
-        NSPhotoLibraryAddUsageDescription: orbit saves the snapshots you take to your photo library.
+        NSPhotoLibraryAddUsageDescription: CobView saves the snapshots you take to your photo library.
         UISupportedInterfaceOrientations:
           [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown,
            UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
@@ -56,7 +57,7 @@ targets:
            UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
-        # .glb and .gltf open in orbit from Files, Mail, AirDrop and every share sheet.
+        # .glb and .gltf open in CobView from Files, Mail, AirDrop and every share sheet.
         CFBundleDocumentTypes:
           - CFBundleTypeName: glTF Binary
             CFBundleTypeRole: Viewer
@@ -136,7 +137,8 @@ targets:
         DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/Orbit-mac.entitlements
-        PRODUCT_NAME: Orbit
+        PRODUCT_NAME: CobView
+        PRODUCT_MODULE_NAME: Orbit
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   OrbitTests:
     type: bundle.unit-test

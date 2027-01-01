@@ -2,7 +2,7 @@ import Foundation
 import SceneKit
 
 /// STL, the 3D-printing format: a bare list of triangles, binary or text, with no materials, units or "up".
-/// By convention it is in millimeters with Z up; orbit turns it into meters with Y up, like glTF, so the
+/// By convention it is in millimeters with Z up. CobView converts it to meters with Y up, like glTF, so the
 /// dimensions read right and the model stands on the floor.
 nonisolated enum STLLoader {
     /// An absolute limit, further constrained by the device memory budget below.
@@ -152,13 +152,13 @@ nonisolated enum STLLoader {
             return true
         }
         if positions.count > maxTriangles * 3 { throw tooLarge(positions.count / 3) }
-        guard ok else { throw LoadError.unreadable("The STL file has a line orbit can't read.") }
+        guard ok else { throw LoadError.unreadable("The STL file has a line CobView can't read.") }
         positions.removeLast(positions.count % 3)
         return Mesh(positions: positions, isBinary: false, name: name)
     }
 
     private static func tooLarge(_ count: Int) -> LoadError {
-        .unreadable("This STL has \(count.formatted()) triangles, more than orbit can show on this device "
+        .unreadable("This STL has \(count.formatted()) triangles, more than CobView can show on this device "
             + "(\(maxTriangles.formatted())). Try a decimated copy.")
     }
 

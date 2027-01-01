@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Archive orbit, export it signed for the App Store and upload it to App Store Connect (TestFlight). Mac mini only:
+# Archive CobView, export it signed for the App Store and upload it to App Store Connect (TestFlight). Mac mini only:
 # the distribution certificate lives in its cobanov-signing keychain.
 #   ~/bin/signing-run zsh tools/testflight.sh             # build and upload
 #   ~/bin/signing-run zsh tools/testflight.sh --no-upload
@@ -44,6 +44,8 @@ else
   INSTALLER_KEY=
   KIND=ipa TYPE=ios
 fi
+# App Store installs run as root. The exported signature must be readable by all users.
+umask 022
 ROOT=${0:A:h:h}
 BUILD=$ROOT/build/testflight${MAC:+-mac}
 cd "$ROOT"
@@ -55,7 +57,7 @@ AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKey
 
 echo "==> archive, build $NUMBER"
 xcodebuild archive -quiet -project Orbit.xcodeproj -scheme Orbit -configuration Release \
-  -destination "$DESTINATION" -archivePath "$BUILD/Orbit.xcarchive" -derivedDataPath "$BUILD/dd" \
+  -destination "$DESTINATION" -archivePath "$BUILD/CobView.xcarchive" -derivedDataPath "$BUILD/dd" \
   -packageAuthorizationProvider netrc "${AUTH[@]}" CURRENT_PROJECT_VERSION=$NUMBER COMPILER_INDEX_STORE_ENABLE=NO
 
 cat > "$BUILD/ExportOptions.plist" <<EOF
@@ -78,7 +80,7 @@ cat > "$BUILD/ExportOptions.plist" <<EOF
 EOF
 echo "==> export .$KIND"
 # /usr/bin first: Homebrew's rsync in PATH breaks the IPA step ("--extended-attributes: unknown option").
-PATH="/usr/bin:$PATH" xcodebuild -exportArchive -quiet -archivePath "$BUILD/Orbit.xcarchive" -exportPath "$BUILD/export" \
+PATH="/usr/bin:$PATH" xcodebuild -exportArchive -quiet -archivePath "$BUILD/CobView.xcarchive" -exportPath "$BUILD/export" \
   -exportOptionsPlist "$BUILD/ExportOptions.plist"
 PACKAGE=$(find "$BUILD/export" -maxdepth 1 -name "*.$KIND" | head -1)
 ls -lh "$PACKAGE"

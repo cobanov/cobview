@@ -457,7 +457,7 @@ struct SettingsView: View {
                     Button("Clear Recents", role: .destructive) { confirmClear = true }
                         .disabled(library.items.isEmpty)
                 } footer: {
-                    Text("Files you open are kept in orbit so they open again in a tap. They never leave this device.")
+                    Text("CobView keeps a copy of each model on this device so you can reopen it with a tap.")
                 }
                 Section("About") {
                     ViewThatFits(in: .horizontal) {
@@ -472,9 +472,9 @@ struct SettingsView: View {
                         }
                     }
                     LabeledContent("Version", value: version)
-                    Link("Privacy Policy", destination: URL(string: "https://orbit.cobanov.dev/privacy")!)
-                    Link("Support", destination: URL(string: "https://orbit.cobanov.dev/support")!)
-                    Link("License and credits", destination: URL(string: "https://orbit.cobanov.dev/license")!)
+                    Link("Privacy Policy", destination: URL(string: "https://cobview.cobanov.dev/privacy")!)
+                    Link("Support", destination: URL(string: "https://cobview.cobanov.dev/support")!)
+                    Link("License and credits", destination: URL(string: "https://cobview.cobanov.dev/license")!)
                     Text("Free for noncommercial use.")
                     Text("PolyForm Noncommercial 1.0.0 · GLTFKit2 (MIT) · Open CASCADE (LGPL 2.1)")
                         .font(.footnote)
@@ -494,7 +494,7 @@ struct SettingsView: View {
             } message: {
                 Text(library.persistenceError ?? "")
             }
-            .confirmationDialog("Remove every recent model from orbit?", isPresented: $confirmClear,
+            .confirmationDialog("Remove every recent model from CobView?", isPresented: $confirmClear,
                                 titleVisibility: .visible) {
                 Button("Clear Recents", role: .destructive) { library.removeAll() }
             }

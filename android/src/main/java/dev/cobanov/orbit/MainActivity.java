@@ -79,7 +79,7 @@ public final class MainActivity extends ComponentActivity {
                 boolean external = url.equals("https://x.com/mertcobanov")
                         || url.equals("https://github.com/cobanov")
                         || url.equals("mailto:mertcobanov@gmail.com")
-                        || url.matches("https://orbit[.]cobanov[.]dev/(privacy|support|license)");
+                        || url.matches("https://cobview[.]cobanov[.]dev/(privacy|support|license)");
                 if (external && request.hasGesture())
                     try { startActivity(new Intent(Intent.ACTION_VIEW,request.getUrl())); }
                     catch (ActivityNotFoundException ignored) {}
@@ -167,13 +167,13 @@ public final class MainActivity extends ComponentActivity {
         @JavascriptInterface public void save(String encoded) {
             if (encoded.length()>32000000 || !encoded.startsWith("iVBORw0KGgo")) return;
             ContentValues row = new ContentValues();
-            row.put(MediaStore.MediaColumns.DISPLAY_NAME,"orbit-"+System.currentTimeMillis()+".png");
+            row.put(MediaStore.MediaColumns.DISPLAY_NAME,"CobView-"+System.currentTimeMillis()+".png");
             row.put(MediaStore.MediaColumns.MIME_TYPE,"image/png");
             Uri target = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,row);
             if (target == null) return;
             try (OutputStream out=getContentResolver().openOutputStream(target)) {
                 out.write(Base64.decode(encoded,Base64.DEFAULT));
-                runOnUiThread(()->Toast.makeText(MainActivity.this,"Downloads / orbit",Toast.LENGTH_SHORT).show());
+                runOnUiThread(()->Toast.makeText(MainActivity.this,"Downloads / CobView",Toast.LENGTH_SHORT).show());
             } catch (IOException | IllegalArgumentException e) { getContentResolver().delete(target,null,null); }
         }
     }

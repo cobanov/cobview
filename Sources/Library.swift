@@ -7,7 +7,7 @@ extension UTType {
     nonisolated static let gltf = UTType(importedAs: "org.khronos.gltf")
     nonisolated static let obj = UTType("public.geometry-definition-format") ?? UTType(importedAs: "public.geometry-definition-format")
     nonisolated static let stl = UTType("public.standard-tesselated-geometry-format") ?? UTType(importedAs: "public.standard-tesselated-geometry-format")
-    /// Everything orbit opens.
+    /// Everything CobView opens.
     nonisolated static let extensions = ["glb","gltf","obj","stl","3mf","ply","drc","usdz","step","stp","iges","igs","fbx","zip"]
     nonisolated static let extras = ["mtl","bin","png","jpg","jpeg","webp","ktx2","bmp"]
     nonisolated static let models: [UTType] = [.glb, .gltf, .obj, .stl, .zip, .usdz] + extensions.compactMap { UTType(filenameExtension: $0) }
@@ -94,7 +94,7 @@ nonisolated enum ImportError: LocalizedError {
     }
 }
 
-/// Every file opened in orbit is copied here, so it opens again in a tap even after the original moves.
+/// Every file opened in CobView is copied here, so it opens again in a tap even after the original moves.
 @Observable final class Library {
     private(set) var items: [ModelItem] = []
     var persistenceError: String?

@@ -165,7 +165,7 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
             }
             .background(scheme == .dark ? Color(red: 0.055, green: 0.063, blue: 0.071) : Color(.systemGroupedBackground))
-            .navigationTitle("Orbit")
+            .navigationTitle("CobView")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -173,7 +173,7 @@ struct HomeView: View {
                         if let mark = Self.image("icon.png") {
                             Image(uiImage: mark).resizable().frame(width: 30, height: 30).clipShape(.rect(cornerRadius: 7))
                         }
-                        Text("Orbit").font(.title3.bold())
+                        Text("CobView").font(.title3.bold())
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -227,7 +227,7 @@ struct HomeView: View {
                 library.persistenceError = nil
             }
         }
-        .alert("Orbit", isPresented: Binding(get: { router.error != nil }, set: { if !$0 { router.error = nil } })) {
+        .alert("CobView", isPresented: Binding(get: { router.error != nil }, set: { if !$0 { router.error = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(router.error ?? "")

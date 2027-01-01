@@ -1,4 +1,4 @@
-"""Builds orbit's bundled sample, a small robot with three looping clips, and writes it as a .glb.
+"""Builds CobView's bundled sample, a small robot with three looping clips, and writes it as a .glb.
 
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \
         -P tools/make_robot.py -- App/Samples/Robot.glb [--render <dir>]

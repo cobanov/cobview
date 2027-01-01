@@ -343,6 +343,14 @@ struct LibraryTests {
 }
 
 @MainActor
+@Test func cobViewRetainsTheExistingAppIdentity() {
+    #expect(Bundle.main.bundleIdentifier == "dev.cobanov.orbit")
+    #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String == "CobView")
+    #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String == "CobView")
+    #expect(FileManager.default.isReadableFile(atPath: DemoModel.directory.appendingPathComponent("icon.png").path))
+}
+
+@MainActor
 @Test func interfaceIsEnglishOnly() {
     #expect(Bundle.main.developmentLocalization == "en")
     #expect(!Bundle.main.localizations.contains("tr"))

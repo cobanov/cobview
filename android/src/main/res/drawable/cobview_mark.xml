@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="256" android:viewportHeight="256">
+    <!-- The Cutaway mark stays centered inside the launcher mask's safe area. -->
+    <group android:pivotX="128" android:pivotY="128" android:scaleX="0.625" android:scaleY="0.625">
+        <path android:fillColor="#C0F769"
+            android:pathData="M230 68 128 9.11 26 68V186L128 244.89 230 186V135.2L128 194.09 70 160.60V93.4L128 59.91 186 93.4Z"/>
+        <path android:fillColor="#C0F769"
+            android:pathData="M90 127 143 96.4 196 127 143 157.6Z"/>
+    </group>
+</vector>

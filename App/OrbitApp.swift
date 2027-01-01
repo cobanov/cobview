@@ -3,7 +3,16 @@ import SwiftUI
 @main
 struct OrbitApp: App {
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
-    @State private var library = Library()
+    @State private var library: Library = {
+        #if DEBUG
+        // Keep personal recents out of screenshots without changing the user's library.
+        if ProcessInfo.processInfo.arguments.contains("-storeShots") {
+            let root = URL.temporaryDirectory.appendingPathComponent("StoreShots", isDirectory: true)
+            return Library(root: root, thumbnails: root.appendingPathComponent("Thumbnails", isDirectory: true))
+        }
+        #endif
+        return Library()
+    }()
     @State private var router = Router()
     @AppStorage("darkTheme") private var darkTheme = true
 
@@ -33,7 +42,7 @@ struct OrbitApp: App {
     }
 }
 
-/// The Mac's File menu has its own Open… that knows nothing of orbit's library: orbit's own takes its place.
+/// Replace the Mac’s standard Open command so models enter the CobView library.
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     override func buildMenu(with builder: any UIMenuBuilder) {
         super.buildMenu(with: builder)
